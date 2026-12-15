@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2391
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.refractoryproductsplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2391")
+  (:iri-base "https://itonami.cloud/ns/refractory-products-plant-operations#")
+
+  (class :refractory-products-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:refractory-products-plant-operations/DomainGovernedArtifact])
+    (:primary-key :refractory-products-plant-operations/entityId)
+    (:required [:refractory-products-plant-operations/entityId :refractory-products-plant-operations/batchCode :refractory-products-plant-operations/productType :refractory-products-plant-operations/rawMaterialComposition :refractory-products-plant-operations/formingMethod :refractory-products-plant-operations/kilnFiringTemperatureCelsius :refractory-products-plant-operations/thermalShockResistance])
+    (:invariant "Every ProductionBatch must have thermalShockResistance and coldCrushingStrengthMpa populated before kiln-firing temperature is recorded.")
+    (:meaning "Autonomous governor that validates production batch records against ISIC 2391 quality thresholds and enforces append-only audit ledger integ"))
+
+  (class :refractory-products-plant-operations/PlantEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:refractory-products-plant-operations/DomainGovernedArtifact])
+    (:primary-key :refractory-products-plant-operations/entityId)
+    (:required [:refractory-products-plant-operations/entityId :refractory-products-plant-operations/equipmentCode :refractory-products-plant-operations/equipmentType :refractory-products-plant-operations/operatingStatus :refractory-products-plant-operations/lastMaintenanceDate :refractory-products-plant-operations/serviceTemperatureCelsius :refractory-products-plant-operations/installedAt])
+    (:invariant "No MaintenanceSchedule may have a completedDate earlier than its scheduledDate.")
+    (:meaning "Coordinates preventive and corrective maintenance scheduling across pressing lines, kilns, and dryers based on operating hours and service t"))
+
+  (class :refractory-products-plant-operations/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:refractory-products-plant-operations/DomainGovernedArtifact])
+    (:primary-key :refractory-products-plant-operations/entityId)
+    (:required [:refractory-products-plant-operations/entityId :refractory-products-plant-operations/scheduleCode :refractory-products-plant-operations/scheduledDate :refractory-products-plant-operations/completedDate :refractory-products-plant-operations/maintenanceType :refractory-products-plant-operations/technicianNotes :refractory-products-plant-operations/isUrgent])
+    (:invariant "A SafetyConcern with severity 'critical' must be resolved within 24 hours of flaggedAt or trigger an escalation.")
+    (:meaning "Evaluates flagged safety concerns and escalates critical-severity items to the plant operator for immediate response."))
+
+  (class :refractory-products-plant-operations/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:refractory-products-plant-operations/DomainGovernedArtifact])
+    (:primary-key :refractory-products-plant-operations/entityId)
+    (:required [:refractory-products-plant-operations/entityId :refractory-products-plant-operations/concernCode :refractory-products-plant-operations/severity :refractory-products-plant-operations/concernCategory :refractory-products-plant-operations/description :refractory-products-plant-operations/isResolved :refractory-products-plant-operations/flaggedAt])
+    (:invariant "A ShipmentOrder with isHazardous=true must reference at least one linked ProductionBatch with completed quality testing.")
+    (:meaning "Manages outbound refractory-product shipment orders, ensuring hazardous-material compliance and linking shipments to verified production bat"))
+
+  (class :refractory-products-plant-operations/ShipmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:refractory-products-plant-operations/DomainGovernedArtifact])
+    (:primary-key :refractory-products-plant-operations/entityId)
+    (:required [:refractory-products-plant-operations/entityId :refractory-products-plant-operations/orderCode :refractory-products-plant-operations/destination :refractory-products-plant-operations/totalWeightKg :refractory-products-plant-operations/shippingStatus :refractory-products-plant-operations/shippedAt :refractory-products-plant-operations/isHazardous])
+    (:invariant "A RawMaterialLot with isQuarantined=true must not be linked to any ProductionBatch until quarantine is lifted.")
+    (:meaning "Tracks raw material lots from receipt through quality testing to batching, enforcing purity and quarantine rules."))
+
+  (class :refractory-products-plant-operations/RawMaterialLot
+    (:extends [:kotoba/Resource])
+    (:implements [:refractory-products-plant-operations/DomainGovernedArtifact])
+    (:primary-key :refractory-products-plant-operations/entityId)
+    (:required [:refractory-products-plant-operations/entityId :refractory-products-plant-operations/lotCode :refractory-products-plant-operations/materialType :refractory-products-plant-operations/quantityKg :refractory-products-plant-operations/purityPercent :refractory-products-plant-operations/receivedAt :refractory-products-plant-operations/isQuarantined])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A lot of raw refractory material (chamotte, alumina, magnesia, silica) received and stored at the plant."))
+
+  (relation :refractory-products-plant-operations/producedInBatch
+    (:from :refractory-products-plant-operations/RawMaterialLot)
+    (:to :refractory-products-plant-operations/ProductionBatch)
+    (:foreign-key :refractory-products-plant-operations/entityId))
+
+  (relation :refractory-products-plant-operations/maintainedOnEquipment
+    (:from :refractory-products-plant-operations/MaintenanceSchedule)
+    (:to :refractory-products-plant-operations/PlantEquipment)
+    (:foreign-key :refractory-products-plant-operations/entityId))
+
+  (relation :refractory-products-plant-operations/flaggedForEquipment
+    (:from :refractory-products-plant-operations/SafetyConcern)
+    (:to :refractory-products-plant-operations/PlantEquipment)
+    (:foreign-key :refractory-products-plant-operations/entityId))
+
+  (relation :refractory-products-plant-operations/shippedFromBatch
+    (:from :refractory-products-plant-operations/ShipmentOrder)
+    (:to :refractory-products-plant-operations/ProductionBatch)
+    (:foreign-key :refractory-products-plant-operations/entityId))
+
+  (relation :refractory-products-plant-operations/concernRaisedForBatch
+    (:from :refractory-products-plant-operations/SafetyConcern)
+    (:to :refractory-products-plant-operations/ProductionBatch)
+    (:foreign-key :refractory-products-plant-operations/entityId))
+
+  (action :refractory-products-plant-operations/log-production-batch
+    (:target :refractory-products-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a production batch record with raw-material composition, forming method, kiln-firing results, and test outcomes."))
+
+  (action :refractory-products-plant-operations/schedule-maintenance
+    (:target :refractory-products-plant-operations/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new maintenance schedule entry for a piece of plant equipment, specifying type, planned date, and urgency."))
+
+  (action :refractory-products-plant-operations/flag-safety-concern
+    (:target :refractory-products-plant-operations/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new safety concern with severity, category, and description, linking it to relevant equipment or production batches."))
+
+  (action :refractory-products-plant-operations/coordinate-shipment
+    (:target :refractory-products-plant-operations/ShipmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an outbound shipment order, linking it to production batches and specifying destination, weight, and hazardous-material status."))
+
+  (action :refractory-products-plant-operations/resolve-safety-concern
+    (:target :refractory-products-plant-operations/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an existing safety concern as resolved and record the resolution timestamp."))
+
+  (action :refractory-products-plant-operations/quarantine-raw-material-lot
+    (:target :refractory-products-plant-operations/RawMaterialLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a raw material lot under quality quarantine pending further testing or supplier verification."))
+
+)
