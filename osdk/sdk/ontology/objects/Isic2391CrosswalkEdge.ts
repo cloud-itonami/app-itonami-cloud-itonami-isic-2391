@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic2391ConceptNode } from './Isic2391ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RawMaterialLot {
+export namespace Isic2391CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isQuarantined'
-    | 'lotCode'
-    | 'materialType'
-    | 'purityPercent'
-    | 'quantityKg'
-    | 'receivedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedBatches: ProductionBatch.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2391ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,15 +58,15 @@ export namespace RawMaterialLot {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +82,33 @@ export namespace RawMaterialLot {
     /**
      *   property status: active
      *
-     *   display name: 'IsQuarantined'
+     *   display name: 'MappingRelation'
      */
-    readonly isQuarantined: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lotCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PurityPercent'
+     *   display name: 'TargetConceptCode'
      */
-    readonly purityPercent: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityKg'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly quantityKg: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ReceivedAt'
-     */
-    readonly receivedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace RawMaterialLot {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RawMaterialLot, RawMaterialLot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2391CrosswalkEdge, Isic2391CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialLot.Props = keyof RawMaterialLot.Props,
-  > = $Osdk.Instance<RawMaterialLot, OPTIONS, K>;
+    K extends keyof Isic2391CrosswalkEdge.Props = keyof Isic2391CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2391CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialLot.Props = keyof RawMaterialLot.Props,
+    K extends keyof Isic2391CrosswalkEdge.Props = keyof Isic2391CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RawMaterialLot extends $ObjectTypeDefinition {
+export interface Isic2391CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RawMaterialLot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2391CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RawMaterialLot.ObjectSet;
-    props: RawMaterialLot.Props;
-    linksType: RawMaterialLot.Links;
-    strictProps: RawMaterialLot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RawMaterialLot';
-    description: 'A lot of raw refractory material (chamotte, alumina, magnesia, silica) received and stored at the plant.';
-    displayName: 'Raw Material Lot';
+    objectSet: Isic2391CrosswalkEdge.ObjectSet;
+    props: Isic2391CrosswalkEdge.Props;
+    linksType: Isic2391CrosswalkEdge.Links;
+    strictProps: Isic2391CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2391CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2391 concepts to external registries.';
+    displayName: 'ISIC-2391 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedBatches: $ObjectMetadata.Link<ProductionBatch, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2391ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,15 +193,15 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +217,33 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsQuarantined'
+       *   display name: 'MappingRelation'
        */
-      isQuarantined: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotCode'
+       *   display name: 'OntologyVerificationState'
        */
-      lotCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'RepositoryAnchorId'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PurityPercent'
+       *   display name: 'TargetConceptCode'
        */
-      purityPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityKg'
+       *   display name: 'TargetSchemeCode'
        */
-      quantityKg: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ReceivedAt'
-       */
-      receivedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RawMaterialLot';
+    rid: 'ri.Isic2391CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RawMaterialLot = {
+export const Isic2391CrosswalkEdge = {
   type: 'object',
-  apiName: 'RawMaterialLot',
+  apiName: 'Isic2391CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RawMaterialLot',
+    rid: 'ri.Isic2391CrosswalkEdge',
   },
-} satisfies RawMaterialLot & { internalDoNotUseMetadata: { rid: string } } as RawMaterialLot;
+} satisfies Isic2391CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2391CrosswalkEdge;
